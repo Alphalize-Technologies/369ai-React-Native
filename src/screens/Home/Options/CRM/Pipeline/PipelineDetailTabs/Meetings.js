@@ -22,8 +22,9 @@ const Meetings = ({ pipelineId }) => {
         setIsLoading(true);
         try {
             const [updatedDetails] = await fetchPipelineDetails(pipelineId);
-            const history = updatedDetails?.customer_schedules
-            setMeetingsHistory(history)
+            const history = updatedDetails?.customer_schedules || [];
+            setMeetingsHistory(history);
+            console.log("history", history);
         } catch (error) {
             console.error('Error fetching meetings details:', error);
             showToastMessage('Failed to fetch meetings details. Please try again.');
@@ -38,7 +39,6 @@ const Meetings = ({ pipelineId }) => {
         }, [pipelineId])
     );
 
-
     const saveUpdates = async (updateText) => {
         try {
             const formattedDate = formatDateTime(updateText.start, "Pp");
@@ -47,18 +47,18 @@ const Meetings = ({ pipelineId }) => {
                 title: updateText.title,
                 pipeline_id: pipelineId,
                 employee_id: currentUser?._id,
-                is_Remainder: updateText.isReminder,
-                minutes: updateText?.isReminder ? updateText?.reminderMinutes : 0,
+                is_Reminder: updateText.is_Reminder,
+                minutes: updateText?.is_Reminder ? updateText?.minutes : 0,
                 type: 'Pipeline'
             };
             const response = await post('/createCustomerSchedule', pipelineHistoryData);
             if (response.success === 'true') {
-                showToastMessage('Meetings created successfully');
+                showToastMessage('Meeting created successfully');
             } else {
-                showToastMessage('Meetings creation failed');
+                showToastMessage('Meeting creation failed');
             }
         } catch (error) {
-            console.log("API Error:", error);
+            console.error("API Error:", error);
         } finally {
             fetchDetails();
         }
@@ -76,15 +76,16 @@ const Meetings = ({ pipelineId }) => {
                 )}
                 showsVerticalScrollIndicator={false}
             />
-            <FABButton onPress={() => setIsModalVisible(!isModalVisible)} />
             <MeetingsScheduleModal
                 isVisible={isModalVisible}
+                header='Schedule Meeting'
                 title={'Schedule Meeting'}
                 placeholder='Enter Meeting'
                 onClose={() => setIsModalVisible(!isModalVisible)}
                 onSave={saveUpdates}
             />
             <OverlayLoader visible={isLoading} />
+            <FABButton onPress={() => setIsModalVisible(!isModalVisible)} />
         </RoundedScrollContainer>
     );
 };

@@ -17,7 +17,7 @@ const MeetingsScheduleModal = ({ isVisible, onClose, onSave, title, header = '',
         meetingDateAndTime: new Date(),
         isDateTimePickerVisible: false,
         isReminder: false,
-        reminderMinutes: 0,
+        minutes: 0,
         errorText: ''
     });
 
@@ -26,7 +26,7 @@ const MeetingsScheduleModal = ({ isVisible, onClose, onSave, title, header = '',
     };
 
     const handleSave = () => {
-        const { meeting, meetingDateAndTime, isReminder, reminderMinutes } = formState;
+        const { meeting, meetingDateAndTime, isReminder, minutes } = formState;
         let hasError = false;
 
         if (!meeting) {
@@ -43,8 +43,8 @@ const MeetingsScheduleModal = ({ isVisible, onClose, onSave, title, header = '',
             onSave({
                 title: meeting,
                 start: meetingDateAndTime,
-                is_Remainder: isReminder,
-                minutes: isReminder ? reminderMinutes : 0,
+                is_Reminder: isReminder,
+                minutes: isReminder ? minutes : 0,
             });
             resetForm();
             onClose();
@@ -55,16 +55,14 @@ const MeetingsScheduleModal = ({ isVisible, onClose, onSave, title, header = '',
         setFormState({
             meeting: '',
             meetingDateAndTime: new Date(),
-            meetingTime: new Date(),
             isDateTimePickerVisible: false,
-            isTimePickerVisible: false,
             isReminder: false,
-            reminderMinutes: 0,
+            minutes: 0,
             errorText: ''
         });
     };
 
-    const { meeting, meetingDateAndTime, meetingTime, isDateTimePickerVisible, isTimePickerVisible, isReminder, reminderMinutes, errorText } = formState;
+    const { meeting, meetingDateAndTime, isDateTimePickerVisible, isReminder, minutes, errorText } = formState;
 
     return (
         <Modal
@@ -94,7 +92,7 @@ const MeetingsScheduleModal = ({ isVisible, onClose, onSave, title, header = '',
                         </View>
                     ) : null}
                     <View style={styles.inputRow}>
-                        <Text style={styles.label}>Enter Date:</Text>
+                        <Text style={styles.label}>Enter Date :</Text>
                         <View style={[styles.textInput, { flexDirection: "row", justifyContent: 'space-between' }]}>
                             <Text style={{ marginRight: 20 }}>
                                 {meetingDateAndTime ? format(meetingDateAndTime, "dd-MM-yyyy HH:mm:ss") : 'Select Date'}
@@ -120,9 +118,9 @@ const MeetingsScheduleModal = ({ isVisible, onClose, onSave, title, header = '',
                     </View>
                     {isReminder && (
                         <TextInput
-                            placeholder={reminderMinutes === 0 ? 'Enter reminder minutes' : ''}
-                            value={reminderMinutes === 0 ? '' : reminderMinutes.toString()}
-                            onChangeText={(text) => handleInputChange('reminderMinutes', parseInt(text) || 0)}
+                            placeholder={minutes === 0 ? 'Enter Reminder Minutes' : ''}
+                            value={minutes === 0 ? '' : minutes.toString()}
+                            onChangeText={(text) => handleInputChange('minutes', parseInt(text) || 0)}
                             keyboardType="numeric"
                             style={styles.textInput}
                         />
@@ -151,7 +149,8 @@ const styles = StyleSheet.create({
     modalContent: {
         backgroundColor: 'white',
         padding: 20,
-        borderRadius: 10,
+        borderBottomRightRadius: 10,
+        borderBottomLeftRadius: 10,
         width: '100%',
     },
     textInput: {
@@ -183,6 +182,7 @@ const styles = StyleSheet.create({
         flex: 1,
         textAlign: 'left',
         fontSize: 17,
+        paddingBottom: 10,
         color: COLORS.primaryThemeColor,
         fontFamily: FONT_FAMILY.urbanistSemiBold,
     },
@@ -198,6 +198,7 @@ const styles = StyleSheet.create({
     },
     checkboxLabel: {
         fontSize: 17,
+        paddingBottom: 7,
         color: COLORS.primaryThemeColor,
         fontFamily: FONT_FAMILY.urbanistSemiBold,
     },
