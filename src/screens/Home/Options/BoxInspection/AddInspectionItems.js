@@ -9,7 +9,6 @@ import { RoundedScrollContainer } from '@components/containers';
 import { TextInput as FormInput } from '@components/common/TextInput';
 import { DropdownSheet } from '@components/common/BottomSheets';
 import { fetchProductsDropdown, fetchUomDropdown } from '@api/dropdowns/dropdownApi';
-import { useAuthStore } from '@stores/auth';
 import { validateFields } from '@utils/validation';
 
 const AddInspectionItems = ({ navigation, route }) => {
@@ -20,10 +19,10 @@ const AddInspectionItems = ({ navigation, route }) => {
   const [isDropdownSheetVisible, setIsDropdownSheetVisible] = useState(false);
 
   const [formData, setFormData] = useState({
-    productName: '',
+    product: '',
     boxQuantity: '',
     inspectedQuantity: '',
-    uomName: '',
+    uom: '',
   });
 
   const [errors, setErrors] = useState({});
@@ -32,7 +31,6 @@ const AddInspectionItems = ({ navigation, route }) => {
     uom: [],
   });
 
-  console.log("🚀 ~ file: AddInspectionItems.js:37 ~ AddInspectionItems ~ dropdowns:", dropdowns)
   useEffect(() => {
     const fetchDropdownData = async () => {
       try {
@@ -86,11 +84,11 @@ const AddInspectionItems = ({ navigation, route }) => {
     switch (selectedDropdownType) {
       case 'Products':
         items = dropdowns.products;
-        fieldName = 'productName';
+        fieldName = 'product';
         break;
       case 'Unit Of Measure':
         items = dropdowns.uom;
-        fieldName = 'uomName';
+        fieldName = 'uom';
         break;
       default:
         return null;
@@ -115,19 +113,23 @@ const AddInspectionItems = ({ navigation, route }) => {
   };
 
   const handleSubmit = async () => {
-    const fieldsToValidate = ['productName', 'uomName'];
+    const fieldsToValidate = ['product', 'uom', 'boxQuantity', 'inspectedQuantity'];
     if (validateForm(fieldsToValidate)) {
       setIsSubmitting(true);
       const boxInspectionData = {
-        product_name_id: formData.productName?.id || null,
-        boxQuantity: formData.boxQuantity || null,
-        inspectedItems: parseInt(formData.inspectedQuantity, 10) || null,
-        uom_name_id: formData.uomName?.id || null,
+        
+        ...formData
+        // productId: formData.product?.id || null,
+        // productName: formData.product?.name || null,
+        // boxQuantity: formData.boxQuantity || null,
+        // inspectedQuantity: parseInt(formData.inspectedQuantity, 10) || null,
+        // uom_name_id: formData.uomName?.id || null,
+        // uomName: formData.uomName || null,
       };
-      addInspectedItems(boxInspectionData)
+      
+      addInspectedItems(boxInspectionData);
       navigation.goBack();
       setIsSubmitting(false);
-
     }
   };
 
@@ -145,13 +147,14 @@ const AddInspectionItems = ({ navigation, route }) => {
           multiline
           dropIcon="menu-down"
           editable={false}
-          validate={errors.productName}
-          value={formData.productName?.label || ''}
+          validate={errors.product}
+          value={formData.product?.label || ''}
           onPress={() => toggleDropdownSheet('Products')}
         />
         <FormInput
           label="Box Quantity"
           placeholder="Enter Box Quantity"
+          required
           editable
           keyboardType="numeric"
           validate={errors.boxQuantity}
@@ -160,6 +163,7 @@ const AddInspectionItems = ({ navigation, route }) => {
         <FormInput
           label="Inspected Quantity"
           placeholder="Enter Inspected Quantity"
+          required
           editable
           keyboardType="numeric"
           validate={errors.inspectedQuantity}
@@ -171,8 +175,8 @@ const AddInspectionItems = ({ navigation, route }) => {
           required
           dropIcon="menu-down"
           editable={false}
-          validate={errors.uomName}
-          value={formData.uomName?.label || ''}
+          validate={errors.uom}
+          value={formData.uom?.label || ''}
           onPress={() => toggleDropdownSheet('Unit Of Measure')}
         />
         {renderBottomSheet()}

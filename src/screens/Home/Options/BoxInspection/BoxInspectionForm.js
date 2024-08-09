@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Keyboard, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Keyboard, View, Text, TouchableOpacity, StyleSheet, FlatList } from 'react-native';
 import { SafeAreaView } from '@components/containers';
 import { NavigationHeader } from '@components/Header';
 import { LoadingButton } from '@components/common/Button';
@@ -17,24 +17,25 @@ import { COLORS, FONT_FAMILY } from '@constants/theme';
 
 const BoxInspectionForm = ({ navigation }) => {
   const currentUser = useAuthStore(state => state.user);
-  console.log("🚀 ~ file: BoxInspectionForm.js:19 ~ BoxInspectionForm ~ currentUser:", currentUser)
   const [isDatePickerVisible, setIsDatePickerVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedDropdownType, setSelectedDropdownType] = useState(null);
   const [isDropdownSheetVisible, setIsDropdownSheetVisible] = useState(false);
-  const [inspectedItems, setInspectedItems] = useState([])
-
+  const [inspectedItems, setInspectedItems] = useState([]);
 
   const addInspectedItems = (data) => {
-    setInspectedItems([...inspectedItems, data])
-  }
+    setInspectedItems(prevItems => [...prevItems, data]);
+    handleFieldChange('inspectedItems', [...inspectedItems, data]);
+  };
+
+  console.log(inspectedItems, "items")
 
   const [formData, setFormData] = useState({
     dateTime: new Date(),
     boxName: '',
     inspectedItems: '',
     salesPerson: { id: currentUser?.related_profile?._id || '', label: currentUser?.related_profile?.name },
-    warehouseName: { id: currentUser?.related_profile?._id || '', label: currentUser?.related_profile?.warehouse_name },
+    warehouseName: { id: currentUser?.related_profile?._id || '', label: currentUser?.related_profile?.warehouse },
   });
 
   const [errors, setErrors] = useState({});
@@ -138,7 +139,7 @@ const BoxInspectionForm = ({ navigation }) => {
         date: formData.dateTime || null,
         boxName_id: formData.boxName?.id ?? null,
         sales_person_id: formData.salesPerson?.id || null,
-        inspectedItems: formData.inspectedItems || null,
+        inspectedItems: inspectedItems || [],
       };
 
       try {
@@ -172,6 +173,17 @@ const BoxInspectionForm = ({ navigation }) => {
   const handleAddItemsPress = () => {
     navigation.navigate("AddInspectionItems", { addInspectedItems });
   };
+
+  const renderItem = ({ item }) => (
+    <View style={styles.itemContainer}>
+      <View style={styles.leftColumn}>
+          <Text style={styles.content}>{item?.products?.product_name || '-'}</Text>
+      </View>
+      <View style={styles.rightColumn}>
+        <Text style={styles.content}>{item?.uom?.uom_name || '-'}</Text>
+      </View>
+    </View>
+  );
 
   return (
     <SafeAreaView>
@@ -212,7 +224,7 @@ const BoxInspectionForm = ({ navigation }) => {
           editable={false}
           required
           validate={errors.salesPerson}
-          value={formData.salesPerson?.label || ''}
+          value={formData.warehouseName?.label || ''}
           onPress={() => { }}
         />
         {renderDropdownSheet()}
@@ -223,6 +235,13 @@ const BoxInspectionForm = ({ navigation }) => {
             <Text style={styles.addButtonText}>Add Items</Text>
           </TouchableOpacity>
         </View>
+
+        <FlatList
+          data={inspectedItems}
+          renderItem={renderItem}
+          keyExtractor={(item) => item?.id}
+          contentContainerStyle={{ paddingBottom: 20 }}
+        />
 
         <LoadingButton title="SAVE" onPress={handleSubmit} loading={isSubmitting} marginTop={10} />
         <DateTimePickerModal
@@ -260,6 +279,26 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: COLORS.primaryThemeColor,
     fontFamily: FONT_FAMILY.urbanistSemiBold,
+  },
+  itemContainer: {
+    padding: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#ddd',
+  },
+  leftColumn: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  rightColumn: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+  },
+  head: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  content: {
+    fontSize: 14,
   },
 });
 
