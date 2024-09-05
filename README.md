@@ -1,4 +1,4 @@
-# 369AI Project Documentation
+[# 369AI Project Documentation
 
 This project is a comprehensive React Native application for mobile platforms that integrates various features such as task management, CRM, inventory, and API handling. This documentation provides an overview of the project structure, key components, and API integrations.
 
@@ -546,8 +546,15 @@ The following is the structure of the project that provides an organized overvie
      This folder contains all the reusable components for the application.
      - **Calendar/**: Calendar-related components like `CalendarScreen` and `VerticalScrollableCalendar`.
      - **Categories/**: Components related to categories, like `CategoryList`.
-     - **common/**: Common reusable components like buttons, checkboxes, date pickers, detail views, etc.
-     - **CRM/**: Components handling CRM functionalities like `FollowUpList`, `Meetingslist`, and `VisitList`.
+   I see what you're aiming for now. Here's the corrected documentation for the `component/common` folder structure with accurate definitions for each subfolder:
+     - **common/**: Contains common reusable components for the application.
+        - **`BottomSheets/`**: Components and styles for various bottom sheets used for       displaying additional information or options.
+        - **`Button/`**: Components related to button elements, including different styles and also loading variations used across the application.
+        - **`CheckBox/`**: Components for checkbox elements, including custom checkboxes and related functionality.
+        - **`Detail/`**: Components for displaying detailed information, such as detail views.
+        - **`TextInput/`**: Components for text input fields, including variations like password fields and search inputs.
+
+ - **CRM/**: Components handling CRM functionalities like `FollowUpList`, `Meetingslist`, and `VisitList`.
      - **Header/**: Components for headers, including navigation and bottom sheet headers.
      - **Loader/**: Loading animations and overlays like `AnimatedLoader` and `OverlayLoader`.
      - **Modal/**: Various modals like `ActionModal`, `AddUpdateModal`, and `ConfirmationModal`.
@@ -674,3 +681,4 @@ This is an overview of the structure and workflow for your React Native project.
 ---
 
 This README will provide clarity on your project's architecture and serve as a professional guide for onboarding new developers. Let me know if you'd like to expand on any specific sections or add more detailed descriptions for components!
+]([url]([url]([url]([url](url)))))
