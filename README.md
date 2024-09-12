@@ -1,5 +1,5 @@
 
-### 1. **Expo Development Setup**
+### 1. **Expo Development Setup(Build .apk)**
 
 Before you start building your app, ensure that you are logged into Expo and EAS:
 
