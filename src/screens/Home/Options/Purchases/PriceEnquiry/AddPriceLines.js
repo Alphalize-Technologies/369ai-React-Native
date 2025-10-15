@@ -38,7 +38,7 @@ const AddPriceLines = ({ navigation, route }) => {
           products: productsData?.map((data) => ({
             id: data._id,
             label: data.product_name?.trim(),
-            productDescription: data.product_description, // Include description
+            productDescription: data.product_description,
           })),
         }));
       } catch (error) {
@@ -53,7 +53,7 @@ const AddPriceLines = ({ navigation, route }) => {
   const handleProductSelection = (selectedProduct) => {
     setFormData((prevFormData) => ({
       ...prevFormData,
-      description: selectedProduct.productDescription || '', // Automatically set description
+      description: selectedProduct.productDescription || '', 
       productId: selectedProduct.id,
       productName: selectedProduct.label,
     }));
